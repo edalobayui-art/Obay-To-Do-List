@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>To-Do List App</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="manifest" href="manifest.json">
+        <meta name="theme-color" content="#8d448d">
+        <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+        <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+        <style>
+            body{
+                margin: 0;
+                min-height: 100vh;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+                background: linear-gradient(135deg, #667eea, #764ba2);
+            }
+            center{
+                background: rgba(255,255,255,0.15);
+                padding: 40px;
+                border-radius: 15px;
+                backdrop-filter: blur(10px);
+                box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+                width: 100%;
+                max-width: 450px;
+            }
+            h1{
+                color: white;
+                margin-bottom: 25px;
+                font-weight: 600;
+            }
+            input{
+                width: 100%;
+                padding: 12px;
+                border-radius: 8px;
+                border: none;
+                margin-bottom: 15px;
+                font-size: 16px;
+            }
+            input:focus{
+                outline: none;
+            }
+            button{
+                width: 100%;
+                padding: 12px;
+                border: none;
+                border-radius: 8px;
+                background: #ffffff;
+                color: #333;
+                font-weight: 600;
+                cursor: pointer;
+                transition: 0.3s;
+            }
+            button:hover{
+                background: #f1f1f1;
+            }
+            ul{
+                list-style: none;
+                padding: 0;
+                margin-top: 25px;
+            }
+            li{
+                background: white;
+                padding: 12px;
+                margin-bottom: 10px;
+                border-radius: 8px;
+                cursor: pointer;
+                transition: 0.3s;
+            }
+            li:hover{
+                background: #f2f2f2;
+            }
+        </style>
+    </head>
+    <body>
+        <center>
+        <h1 class="text-center">To-Do List App</h1>
+        <br>
+        <input type="text" id="taskInput" placeholder="Add a Task">
+        <button onclick="addTask()">Add Task</button>
+        <ul id="taskList"></ul>
+        </center>
+        <script>
+            const taskList = document.getElementById('taskList');
+            function addTask(){
+                const task = taskInput.value.trim();
+            if (task){
+                const li = document.createElement('li');
+                li.textContent = task;
+                li.onclick = () => li.remove();
+                taskList.appendChild(li);
+                taskInput.value = '';
+            }
+            }
+    
+        </script>
+        <script>
+            if ('serviceWorker' in navigator) {
+                navigator.serviceWorker.register('/service-worker.js');
+            }
+        </script>
+    </body>
+</html>
